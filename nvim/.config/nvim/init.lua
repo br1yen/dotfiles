@@ -76,8 +76,28 @@ require("mellifluous").setup({
             highlighter.set("@org.checkbox.org", { fg = colors.green })
             highlighter.set("@org.agenda.scheduled_past", { fg = highlighter.get("LineNr").fg })
             highlighter.set("Folded", { fg = colors.green:lightened(10) })
+
+            highlighter.set("@markup.list.unchecked.markdown", { fg = colors.green })
+            highlighter.set("@markup.list.unchecked", { fg = colors.green })
+            highlighter.set("@markup.list.checked.markdown", { fg = colors.green })
+            highlighter.set("@markup.list.checked", { fg = colors.green })
         end,
     },
+})
+vim.api.nvim_create_autocmd("ColorScheme", {
+    pattern = "mellifluous",
+    callback = function()
+        local groups = { "@markup.heading", "markdownHeadingDelimiter" }
+        for i = 1, 6 do
+            table.insert(groups, "@markup.heading." .. i .. ".markdown")
+            table.insert(groups, "markdownH" .. i)
+        end
+        for _, name in ipairs(groups) do
+            local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+            hl.bg = nil
+            vim.api.nvim_set_hl(0, name, hl)
+        end
+    end,
 })
 vim.opt.background = "dark"
 vim.cmd.colorscheme("mellifluous")
@@ -264,7 +284,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 --- Treesitter
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } })
-local parsers = { "lua", "typst" }
+local parsers = { "lua", "typst", "latex" }
 require("nvim-treesitter").install(parsers)
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "lua", "java", "typst", "markdown" },
@@ -399,6 +419,30 @@ require("img-clip").setup({
         org = {
             template = "[[file:$FILE_PATH]]",
         },
+    },
+})
+
+vim.pack.add({
+    'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+})
+require('render-markdown').setup({
+    bullet = {
+        enabled = true,
+        icons = { '▪', '▫', '•', '◦' },
+    },
+    heading = {
+        enabled = true,
+        sign = false,
+        icons = { ': ', ':: ', '::: ', ':::: ', '::::: ', ':::::: ' },
+        position = 'overlay',
+        signs = { '' },
+        backgrounds = {},
+    },
+    code = {
+        width = "block",
+        left_pad = 2,
+        right_pad = 2,
+        min_width = 80,
     },
 })
 
