@@ -95,7 +95,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
         for _, name in ipairs(groups) do
             local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
             hl.bg = nil
-            vim.api.nvim_set_hl(0, name, hl)
+            vim.api.nvim_set_hl(0, name, hl --[[@as vim.api.keyset.highlight]])
         end
     end,
 })
@@ -261,9 +261,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if not client or not client:supports_method("textDocument/formatting", args.buf) then
             return
         end
-        local group = vim.api.nvim_create_augroup("lsp-format-" .. args.buf, { clear = true })
+        local lsp_group = vim.api.nvim_create_augroup("lsp-format-" .. args.buf, { clear = true })
         vim.api.nvim_create_autocmd("BufWritePre", {
-            group = group,
+            group = lsp_group,
             buffer = args.buf,
             callback = function()
                 vim.lsp.buf.format({ bufnr = args.buf, timeout_ms = 500 })
