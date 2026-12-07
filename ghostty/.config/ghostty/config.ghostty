@@ -24,9 +24,6 @@ bell-features = no-system,no-audio,no-attention,no-title,no-border
 
 mouse-scroll-multiplier = precision:0.8,discrete:1
 
-# custom-shader = shaders/cursor-warp.glsl
-# custom-shader-animation = true
-
 background = #1a1a1a
 foreground = #dadada
 selection-background = #2d2d2d
