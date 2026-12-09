@@ -102,37 +102,6 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 vim.opt.background = "dark"
 vim.cmd.colorscheme("mellifluous")
 
--- Read the highlights after the colorscheme has finished loading.
-vim.schedule(function()
-    local lines = {}
-
-    for _, name in ipairs(names) do
-        local group = exported[name]
-        if group then
-            local hl = vim.api.nvim_get_hl(0, {
-                name = group,
-                link = false,
-            })
-
-            if hl.fg then
-                table.insert(lines, string.format("%s = #%06x", name, hl.fg))
-            end
-        end
-    end
-
-    if #lines == 0 then
-        vim.notify(
-            "No colors exported. Hook ran: " .. tostring(next(exported) ~= nil),
-            vim.log.levels.ERROR
-        )
-        return
-    end
-
-    local path = vim.fn.expand("~/mellifluous-palette.txt")
-    vim.fn.writefile(lines, path)
-    vim.notify("Exported " .. #lines .. " colors to " .. path)
-end)
-
 --- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking text",
