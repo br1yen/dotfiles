@@ -3,5 +3,4 @@
 chmod -R u+w ~/.dotfiles
 cd ~/.dotfiles
 git pull
-hyprctl reload
 chmod -R a-w ~/.dotfiles
