@@ -2,10 +2,6 @@
 vim.loader.enable()
 
 vim.g.mapleader = " "
-vim.g.loaded_node_provider = 0
-vim.g.loaded_perl_provider = 0
-vim.g.loaded_python3_provider = 0
-vim.g.loaded_ruby_provider = 0
 
 vim.opt.mouse = "a"
 vim.o.termguicolors = true
@@ -127,8 +123,26 @@ vim.api.nvim_create_autocmd("PackChanged", {
             vim.cmd("TSUpdate")
             return
         end
+
+        if name == "firenvim" and (kind == "install" or kind == "update") then
+            if not ev.data.active then
+                vim.cmd.packadd("firenvim")
+            end
+            vim.fn["firenvim#install"](0)
+        end
     end,
 })
+
+--- Firenvim
+vim.pack.add({ "https://github.com/glacambre/firenvim" })
+
+vim.g.firenvim_config = {
+    localSettings = {
+        [".*"] = {
+            takeover = "never",
+        },
+    },
+}
 
 --- Local functions
 local function pack_clean()
@@ -428,7 +442,7 @@ vim.pack.add({
 require('render-markdown').setup({
     bullet = {
         enabled = true,
-        icons = { '▪', '▫', '•', '◦' },
+        icons = { '•', '◦', '•', '◦' },
     },
     heading = {
         enabled = true,
@@ -445,6 +459,8 @@ require('render-markdown').setup({
         min_width = 80,
     },
 })
+
+
 
 --- Keybinds / keymaps
 for i = 1, 9 do
