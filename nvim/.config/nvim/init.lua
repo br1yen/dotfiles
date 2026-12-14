@@ -136,6 +136,14 @@ vim.api.nvim_create_autocmd("PackChanged", {
 --- Firenvim
 vim.pack.add({ "https://github.com/glacambre/firenvim" })
 
+vim.g.firenvim_config = {
+    localSettings = {
+        [".*"] = {
+            takeover = "never",
+        },
+    },
+}
+
 --- Local functions
 local function pack_clean()
     local unused_plugins = {}
