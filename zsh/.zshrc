@@ -1,6 +1,7 @@
 # PATH (typeset -U dedupes entries)
 typeset -U path PATH
 path=(~/.local/bin $path)
+export PATH="$HOME/.config/emacs/bin:$PATH"
 
 # Default editor
 export EDITOR="nvim"
