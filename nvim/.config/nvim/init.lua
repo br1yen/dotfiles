@@ -95,6 +95,14 @@ vim.api.nvim_create_autocmd("ColorScheme", {
         end
     end,
 })
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    callback = function()
+        local red = vim.api.nvim_get_hl(0, { name = "DiagnosticError", link = false }).fg
+        vim.api.nvim_set_hl(0, "SpellBad", { undercurl = true, sp = red })
+    end,
+})
+
 vim.opt.background = "dark"
 vim.cmd.colorscheme("mellifluous")
 
