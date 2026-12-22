@@ -22,7 +22,7 @@ vim.o.autoindent = true
 vim.o.smartindent = true
 vim.o.linebreak = true
 
-vim.o.showbreak = "↪ "
+vim.o.statuscolumn = "%=%{v:virtnum > 0 ? '↳ ' : (v:relnum == 0 ? v:lnum : v:relnum) .. ' '}"
 vim.opt.fillchars = {
     fold = " ",
     foldopen = "-",
@@ -211,7 +211,7 @@ require("mason-tool-installer").setup({
         "lua-language-server",
         -- "jdtls",
         "tinymist",
-        -- "marksman",
+        "markdown-oxide",
 
         -- Debug
         -- "java-debug-adapter",
@@ -221,8 +221,17 @@ require("mason-tool-installer").setup({
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
 -- Markdown
--- vim.lsp.config("marksman", { filetypes = { "markdown" } })
--- vim.lsp.enable("marksman")
+vim.lsp.config("markdown_oxide", {
+    cmd = { "markdown-oxide" },
+    filetypes = { "markdown" },
+    root_markers = { ".stfolder", ".moxide.toml" },
+    capabilities = {
+        workspace = {
+            didChangeWatchedFiles = { dynamicRegistration = true },
+        },
+    },
+})
+vim.lsp.enable("markdown_oxide")
 
 -- Lua
 vim.lsp.config("lua_ls", {
@@ -444,13 +453,28 @@ require('render-markdown').setup({
         enabled = true,
         icons = { '•', '◦', '•', '◦' },
     },
+    checkbox = {
+        enabled = false,
+    },
     heading = {
-        enabled = true,
+        enabled = false,
         sign = false,
-        icons = { ': ', ':: ', '::: ', ':::: ', '::::: ', ':::::: ' },
+        icons = {
+            '',
+            '',
+            '',
+            '',
+            '',
+            ''
+        },
         position = 'overlay',
         signs = { '' },
         backgrounds = {},
+    },
+    link = {
+        hyperlink = "",
+        wiki = { icon = "" },
+        image = { icon = "" },
     },
     code = {
         width = "block",
