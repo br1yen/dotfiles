@@ -52,7 +52,7 @@ input type:keyboard {
 ### Key bindings
 bindsym $mod+Return exec $term
 
-bindsym $mod+Shift+q kill
+bindsym $mod+q kill
 
 bindsym $mod+d exec $menu
 
@@ -172,7 +172,7 @@ bindsym $mod+Ctrl+s exec sh -c 'grim -g "`slurp`" ~/Pictures/screenshots/`date +
 bindsym $mod+c exec sh -c 'cliphist list | wmenu -b -f "Iosevka Nerd Font Mono 10" -l 10 -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada | cliphist decode | wl-copy'
 
 ## Record screen
-bindsym $mod+q exec sh -c 'mkdir -p ~/Videos/recordings; if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; else wf-recorder -a -f ~/Videos/recordings/rec-`date +%Y-%m-%d_%H-%M-%S`.mp4; fi'
+bindsym $mod+Shift+q exec sh -c 'mkdir -p ~/Videos/recordings; if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; else wf-recorder -a -f ~/Videos/recordings/rec-`date +%Y-%m-%d_%H-%M-%S`.mp4; fi'
 
 ## Toggle ports (headphone / lineout)
 bindsym $mod+t exec ~/.local/bin/port-toggle
