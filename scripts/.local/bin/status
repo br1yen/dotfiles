@@ -1,0 +1,16 @@
+#!/bin/sh
+while true; do
+  rec=""
+  pgrep -x wf-recorder >/dev/null && rec="● REC   "
+  scratch=$(swaymsg -t get_tree | jq -r '
+    [ .. | objects | select(.name? == "__i3_scratch")
+      | .floating_nodes[]
+      | recurse(.nodes[], .floating_nodes[])
+      | select(.pid)
+      | .app_id // .window_properties.class // .name
+    ] | join(", ")')
+  vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if (/MUTED/) print "muted"; else printf "%d%%", $2*100}')
+  mem=$(awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {printf "%.1fG", (t-a)/1048576}' /proc/meminfo)
+  echo "$rec${scratch:+[$scratch] }VOL $vol MEM $mem $(date +'%a %-d %b %H:%M')"
+  sleep 1
+done

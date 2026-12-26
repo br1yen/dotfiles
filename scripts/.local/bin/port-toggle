@@ -1,0 +1,8 @@
+#!/bin/sh
+sink=$(pactl list short sinks | awk '/analog-stereo/ {print $2; exit}')
+active=$(pactl list sinks | awk -v s="$sink" '$0 ~ "Name: "s {f=1} f && /Active Port:/ {print $3; exit}')
+if [ "$active" = "analog-output-headphones" ]; then
+  pactl set-sink-port "$sink" analog-output-lineout
+else
+  pactl set-sink-port "$sink" analog-output-headphones
+fi
