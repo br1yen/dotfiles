@@ -9,6 +9,7 @@ while true; do
       | select(.pid)
       | .app_id // .window_properties.class // .name
     ] | join(", ")')
+  vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if (/MUTED/) print "muted"; else printf "%d%%", $2*100}')
   sink=$(pactl get-default-sink)
   info=$(LC_ALL=C pactl list sinks | awk -v s="$sink" '
     $1 == "Name:" { f = ($2 == s) }
@@ -16,6 +17,11 @@ while true; do
   case "$info" in
     *[Hh]eadphone*|*[Hh]eadset*) out=Headphones ;;
     *) out=Speakers ;;
+  esac
+  case "$sink" in
+    bluez*) out=$(LC_ALL=C pactl list sinks | awk -v s="$sink" '
+      $1 == "Name:" { f = ($2 == s) }
+      f && $1 == "Description:" { sub(/^[ \t]*Description: /, ""); print; exit }') ;;
   esac
   mem=$(awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {printf "%.1fG", (t-a)/1048576}' /proc/meminfo)
   bat=""
