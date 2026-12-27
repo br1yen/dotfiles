@@ -25,7 +25,7 @@ set $up k
 set $right l
 # REQUIRES: "systemctl enable --user app-com.mitchellh.ghostty.service"
 set $term ghostty +new-window
-set $menu j4-dmenu-desktop --term ~/.local/bin/ghostty-new-window --dmenu='wmenu -b -i -f "Iosevka Nerd Font Mono 10" -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada'
+set $menu j4-dmenu-desktop --term ~/.local/bin/ghostty-new-window --dmenu='wmenu -i -f "Iosevka Nerd Font Mono 10" -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada'
 
 ### Output configuration
 # COMMAND: swaymsg -t get_outputs
@@ -52,7 +52,7 @@ input type:keyboard {
 ### Key bindings
 bindsym $mod+Return exec $term
 
-bindsym $mod+q kill
+bindsym $mod+Shift+q kill
 
 bindsym $mod+d exec $menu
 
@@ -170,10 +170,10 @@ bindsym $mod+Shift+s exec sh -c 'grim -g "`slurp`" - | wl-copy'
 bindsym $mod+Ctrl+s exec sh -c 'grim -g "`slurp`" ~/Pictures/screenshots/`date +%Y-%m-%d_%H-%M-%S`.png'
 
 ## Clipboard history
-bindsym $mod+c exec sh -c 'cliphist list | wmenu -b -f "Iosevka Nerd Font Mono 10" -l 10 -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada | cliphist decode | wl-copy'
+bindsym $mod+c exec sh -c 'cliphist list | wmenu -f "Iosevka Nerd Font Mono 10" -l 10 -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada | cliphist decode | wl-copy'
 
 ## Record screen
-bindsym $mod+Shift+q exec sh -c 'mkdir -p ~/Videos/recordings; if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; else wf-recorder -a -f ~/Videos/recordings/rec-`date +%Y-%m-%d_%H-%M-%S`.mp4; fi'
+bindsym $mod+Shift+r exec sh -c 'mkdir -p ~/Videos/recordings; if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; else wf-recorder -a -f ~/Videos/recordings/rec-`date +%Y-%m-%d_%H-%M-%S`.mp4; fi'
 
 ## Toggle ports (headphone / lineout)
 bindsym $mod+t exec ~/.local/bin/port-toggle
@@ -205,7 +205,7 @@ client.placeholder      #141414 #141414 #dadada #141414 #141414
 # Bar
 # READ: man 5 sway-bar
 bar {
-    position bottom
+    position top
     mode dock
     height 17
 

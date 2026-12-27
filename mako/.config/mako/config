@@ -1,8 +1,9 @@
 # Typography
-font=Lato 10
+font=Iosevka Nerd Font Mono 10
+format=<span foreground="#cbaa88"><b>%s</b></span>\n%b
 
 # Layout & Geometry
-anchor=top-right
+anchor=bottom-center
 layer=overlay
 width=340
 height=110
@@ -15,27 +16,21 @@ default-timeout=4000
 icons=1
 icon-path=/usr/share/icons/Colloid-Dark/
 
-# Base Colors
-background-color=#303030ff
-text-color=#d0d0d0ff
-border-color=#000000ff
+# Base Colors (Normal, StatusLine, PmenuSel)
+background-color=#1a1a1aff
+text-color=#dadadaff
+border-color=#4d4d4dff
+progress-color=over #3b3b3bff
 
-# Urgency: Low
+# Urgency: Low (ModeMsg, LineNr)
 [urgency=low]
-background-color=#242424ff
-text-color=#646477ff
-border-color=#000000ff
+format=<span foreground="#aeaeae"><b>%s</b></span>\n%b
+text-color=#848484ff
+border-color=#2d2d2dff
 default-timeout=2500
 
-# Urgency: Normal
-[urgency=normal]
-background-color=#242424ff
-text-color=#dedee6ff
-border-color=#000000ff
-
-# Urgency: Critical
+# Urgency: Critical (ErrorMsg)
 [urgency=critical]
-background-color=#242424ff
-text-color=#dedee6ff
-border-color=#000000ff
+format=<span foreground="#d59192"><b>%s</b></span>\n%b
+border-color=#d59192ff
 default-timeout=0
