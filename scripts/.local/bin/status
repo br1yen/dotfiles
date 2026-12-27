@@ -11,6 +11,13 @@ while true; do
     ] | join(", ")')
   vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if (/MUTED/) print "muted"; else printf "%d%%", $2*100}')
   mem=$(awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {printf "%.1fG", (t-a)/1048576}' /proc/meminfo)
-  echo "$rec${scratch:+[$scratch] }VOL $vol MEM $mem $(date +'%a %-d %b %H:%M')"
+  bat=""
+  for b in /sys/class/power_supply/BAT*; do
+    [ -r "$b/capacity" ] || continue
+    if [ "$(cat "$b/status")" = "Discharging" ]; then label=BAT; else label=PLG; fi
+    bat="$label $(cat "$b/capacity")% "
+    break
+  done
+  echo "$rec${scratch:+[$scratch] }VOL $vol MEM $mem $bat$(date +'%a %-d %b %H:%M')"
   sleep 1
 done
