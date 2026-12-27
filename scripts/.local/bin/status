@@ -9,7 +9,14 @@ while true; do
       | select(.pid)
       | .app_id // .window_properties.class // .name
     ] | join(", ")')
-  vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{if (/MUTED/) print "muted"; else printf "%d%%", $2*100}')
+  sink=$(pactl get-default-sink)
+  info=$(LC_ALL=C pactl list sinks | awk -v s="$sink" '
+    $1 == "Name:" { f = ($2 == s) }
+    f && /Active Port:|device.form_factor|device.icon_name/')
+  case "$info" in
+    *[Hh]eadphone*|*[Hh]eadset*) out=Headphones ;;
+    *) out=Speakers ;;
+  esac
   mem=$(awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {printf "%.1fG", (t-a)/1048576}' /proc/meminfo)
   bat=""
   for b in /sys/class/power_supply/BAT*; do
@@ -18,6 +25,6 @@ while true; do
     bat="$label $(cat "$b/capacity")% "
     break
   done
-  echo "$rec${scratch:+[$scratch] }VOL $vol MEM $mem $bat$(date +'%a %-d %b %H:%M')"
+  echo "$rec${scratch:+[$scratch] }$out $vol MEM $mem $bat$(date +'%a %-d %b %H:%M')"
   sleep 1
 done
