@@ -29,7 +29,7 @@ set $menu j4-dmenu-desktop --term ~/.local/bin/ghostty-new-window --dmenu='wmenu
 
 ### Output configuration
 # COMMAND: swaymsg -t get_outputs
-output * bg ~/Sync/Pictures/paintings/antonitorresfuster1.jpg fill
+output * bg ~/Syncthing/pictures/paintings/antonitorresfuster1.jpg fill
 output DP-3 mode 1920x1080@179.998Hz position 1920 0 allow_tearing yes max_render_time off
 
 ### Input configuration
@@ -59,8 +59,6 @@ bindsym $mod+d exec $menu
 floating_modifier $mod normal
 
 bindsym $mod+Shift+c reload
-
-bindsym $mod+Escape exec loginctl lock-session
 
 # Moving around:
 bindsym $mod+$left focus left
