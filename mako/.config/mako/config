@@ -1,5 +1,5 @@
 # Typography
-font=Iosevka Nerd Font Mono 10
+font=JetBrainsMono Nerd Font 10
 format=<span foreground="#cbaa88"><b>%s</b></span>\n%b
 
 # Layout & Geometry

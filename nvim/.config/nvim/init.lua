@@ -103,6 +103,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     end,
 })
 
+vim.pack.add({ "https://github.com/metalelf0/black-metal-theme-neovim" })
+
 vim.opt.background = "dark"
 vim.cmd.colorscheme("mellifluous")
 

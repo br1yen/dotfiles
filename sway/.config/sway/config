@@ -25,7 +25,7 @@ set $up k
 set $right l
 # REQUIRES: "systemctl enable --user app-com.mitchellh.ghostty.service"
 set $term ghostty +new-window
-set $menu j4-dmenu-desktop --term ~/.local/bin/ghostty-new-window --dmenu='wmenu -i -f "Iosevka Nerd Font Mono 10" -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada'
+set $menu j4-dmenu-desktop --term ~/.local/bin/ghostty-new-window --dmenu='wmenu -i -p "run" -f "JetBrainsMono Nerd Font 10" -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada'
 
 ### Output configuration
 # COMMAND: swaymsg -t get_outputs
@@ -168,7 +168,7 @@ bindsym $mod+Shift+s exec sh -c 'grim -g "`slurp`" - | wl-copy'
 bindsym $mod+Ctrl+s exec sh -c 'grim -g "`slurp`" ~/Pictures/screenshots/`date +%Y-%m-%d_%H-%M-%S`.png'
 
 ## Clipboard history
-bindsym $mod+c exec sh -c 'cliphist list | wmenu -f "Iosevka Nerd Font Mono 10" -l 10 -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada | cliphist decode | wl-copy'
+bindsym $mod+c exec sh -c 'cliphist list | wmenu -p "clipboard" -f "JetBrainsMono Nerd Font 10" -l 8 -N 1a1a1a -n dadada -M 1a1a1a -m cbaa88 -S 2d2d2d -s dadada | cliphist decode | wl-copy'
 
 ## Record screen
 bindsym $mod+Shift+r exec sh -c 'mkdir -p ~/Videos/recordings; if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; else wf-recorder -a -f ~/Videos/recordings/rec-`date +%Y-%m-%d_%H-%M-%S`.mp4; fi'
@@ -185,7 +185,7 @@ default_floating_border normal 0
 focus_on_window_activation focus
 focus_wrapping no
 
-font pango:Iosevka Nerd Font Mono 10
+font pango:JetBrainsMono Nerd Font 10
 
 force_display_urgency_hint 2000 ms
 
@@ -205,7 +205,7 @@ client.placeholder      #141414 #141414 #dadada #141414 #141414
 bar {
     position top
     mode dock
-    height 17
+    height 20
 
     status_command ~/.local/bin/status
 
@@ -223,6 +223,7 @@ bar {
 
 ### Rules:
 for_window [class="^cs2$"] floating disable, fullscreen enable
+for_window [class="^cs2$"] allow_tearing yes
 for_window [app_id=".*"] inhibit_idle fullscreen
 for_window [class=".*"] inhibit_idle fullscreen
 
