@@ -34,8 +34,8 @@
         "volume",
         "battery"
       ],
-      "backlight-controller": "ddcutil",
-      "backlight-device": "9",
+      "backlight-controller": "brightnessctl",
+      "backlight-device": "intel_backlight",
       "commands": {
         "battery": ""
       },
