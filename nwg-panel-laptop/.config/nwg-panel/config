@@ -8,11 +8,11 @@
     "width": "auto",
     "height": 28,
     "homogeneous": true,
-    "margin-top": 0,
+    "margin-top": 10,
     "margin-bottom": 0,
-    "padding-horizontal": 8,
+    "padding-horizontal": 10,
     "padding-vertical": 0,
-    "spacing": 8,
+    "spacing": 10,
     "items-padding": 0,
     "icons": "light",
     "css-name": "panel-top",
@@ -60,6 +60,10 @@
           {
             "name": "Lock",
             "cmd": "hyprlock"
+          },
+          {
+            "name": "Suspend",
+            "cmd": "systemctl suspend"
           },
           {
             "name": "Logout",
@@ -152,7 +156,7 @@
       "label-css-name": "",
       "interval": 1,
       "show-cover": true,
-      "cover-size": 50,
+      "cover-size": 20,
       "angle": 0.0
     },
     "button-sample": {
