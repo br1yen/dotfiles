@@ -1,0 +1,149 @@
+/* nwg-panel: neutral grays to match Neovim, Hyprland and hyprlock */
+@define-color bg      #1a1a1a;
+@define-color surface #2d2d2d;
+@define-color border  #4d4d4d;
+@define-color muted   #848484;
+@define-color fg      #dadada;
+@define-color red     #d59192;
+
+#panel-top, #controls-window, #calendar-window, tooltip, menu {
+    font-family: Inter;
+    font-size: 12px;
+    color: @fg;
+}
+
+#panel-top {
+    background: alpha(@bg, 0.0);
+    border-bottom: 1px solid @surface;
+}
+
+/* Buttons stay flat until hovered */
+button {
+    margin: 2px;
+    padding: 0 6px;
+    min-height: 0;
+    min-width: 0;
+    color: @fg;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:hover {
+    background: @surface;
+}
+
+/* Workspace numbers */
+#hyprland-workspaces > * {
+    margin: 3px 1px;
+    border-radius: 6px;
+}
+#hyprland-workspaces label {
+    color: @muted;
+    padding: 0 2px;
+}
+/* Focused workspace: brighter number, no background */
+#hyprland-workspaces #task-box-focused {
+    background: transparent;
+}
+#hyprland-workspaces #task-box-focused label {
+    color: @fg;
+}
+
+/* Taskbar */
+#task-box,
+#task-box-focused {
+    margin: 3px 0;
+    padding: 0 4px;
+    border-radius: 6px;
+}
+#task-box {
+    color: @muted;
+}
+#task-box-focused {
+    color: @fg;
+    background: @surface;
+}
+
+#clock {
+    font-weight: 500;
+}
+
+#executor-label {
+    color: @muted;
+}
+
+#tray .needs-attention {
+    background: alpha(@red, 0.25);
+    border-radius: 6px;
+}
+
+/* Popups */
+#controls-window,
+#calendar-window {
+    /* 0.99, not solid: avoids black rounded corners */
+    background: alpha(@bg, 0.99);
+    border: 1px solid @border;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+menu, tooltip {
+    background: alpha(@bg, 0.99);
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+menuitem:hover {
+    background: @surface;
+}
+
+scale trough {
+    min-height: 4px;
+    background: @surface;
+    border: none;
+    border-radius: 2px;
+}
+scale highlight {
+    background: @muted;
+    border: none;
+}
+scale slider {
+    min-height: 12px;
+    min-width: 12px;
+    background: @fg;
+    border: none;
+    box-shadow: none;
+}
+
+/* Calendar */
+calendar {
+    color: @fg;
+    background: transparent;
+    border: none;
+    padding: 4px;
+}
+calendar:selected {
+    color: @fg;
+    background: @surface;
+    border-radius: 4px;
+}
+calendar.header,
+calendar.button {
+    color: @fg;
+    background: transparent;
+    border: none;
+}
+calendar.highlight {
+    color: @muted;
+}
+calendar:indeterminate {
+    color: @border;
+}
+#calendar-window entry {
+    color: @fg;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 6px;
+    box-shadow: none;
+}
