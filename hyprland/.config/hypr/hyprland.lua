@@ -53,6 +53,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("ghostty")
     hl.exec_cmd("mako")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("nm-applet")
@@ -139,28 +141,66 @@ hl.config({
     },
 })
 
+--------------------
+---- ANIMATIONS ----
+--------------------
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
-hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
-hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
-hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+-- Fluid, natural easing
+hl.curve("smooth", {
+    type = "bezier",
+    points = { { 0.22, 0.65 }, { 0.32, 1 } },
+})
 
--- Default springs
-hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
+-- Responsive but gentle easing
+hl.curve("fast", {
+    type = "bezier",
+    points = { { 0.3, 0.4 }, { 0.3, 1 } },
+})
 
-hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
-hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+-- Natural spring with no rebound
+hl.curve("natural", {
+    type = "spring",
+    mass = 1,
+    stiffness = 400,
+    damping = 40,
+})
+
+-- Linear movement
+hl.curve("linear", {
+    type = "bezier",
+    points = { { 0, 0 }, { 1, 1 } },
+})
+
+-- Global animations
+hl.animation({
+    leaf = "global",
+    enabled = true,
+    speed = 10,
+    bezier = "smooth",
+})
+
+-- Slightly softer movement
+hl.animation({ leaf = "windows", enabled = true, speed = 3.5, spring = "natural" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2.5, bezier = "smooth" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.0, bezier = "fast" })
+
+-- Disable window fading to prevent phasing
+hl.animation({ leaf = "fade", enabled = false })
+hl.animation({ leaf = "fadeIn", enabled = false })
+hl.animation({ leaf = "fadeOut", enabled = false })
+
+-- Layer animations
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "fast", style = "fade" })
+hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.5, bezier = "fast" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.5, bezier = "fast" })
+
+-- Workspaces: subtle transitions
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.0, bezier = "smooth", style = "fade" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 2.0, bezier = "smooth", style = "fade" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 2.0, bezier = "smooth", style = "fade" })
+
+-- Zoom
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 3.0, bezier = "smooth" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
@@ -308,12 +348,27 @@ hl.bind(mainMod .. " + S", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + R", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/.local/bin/port-toggle"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | hyprlauncher --dmenu | cliphistdecode | wl-copy"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
+
+-- Move windows with SUPER + SHIFT + HJKL
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+
+-- Resize windows with SUPER + CTRL + HJKL
+local resizeStep = 40
+
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = resizeStep, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = resizeStep, y = 0, relative = true }), { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
