@@ -1,4 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Log out
-Exec=swaymsg exit
+Comment=Log out of the current Hyprland session
+Exec=hyprshutdown
+Icon=system-log-out
+Terminal=false
+Categories=System;
+Keywords=logout;exit;session;hyprland;

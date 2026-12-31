@@ -10,14 +10,19 @@ tab_size = 4
 
 [opener]
 edit = [
-	{ run = 'nvim "$@"', block = true, for = "unix" },
+	{ run = 'nvim %s', block = true, for = "unix" },
 ]
 play = [
-	{ run = 'mpv "$@"', orphan = true, for = "unix" },
+	{ run = 'mpv %s', orphan = true, for = "unix" },
 ]
 view = [
-	{ run = 'imv "$@"', orphan = true, for = "unix" },
+	{ run = 'hypriv %s1', orphan = true, for = "unix" },
 ]
-pdf = [
-	{ run = 'zathura "$@"', orphan = true, for = "unix" },
+
+[open]
+prepend_rules = [
+	{ mime = "text/*", use = [ "edit", "reveal" ] },
+	{ mime = "application/{json,ndjson,javascript,toml,yaml,xml,x-shellscript}", use = [ "edit", "reveal" ] },
+	{ mime = "inode/empty", use = [ "edit", "reveal" ] },
+	{ mime = "image/*", use = [ "view", "reveal" ] },
 ]

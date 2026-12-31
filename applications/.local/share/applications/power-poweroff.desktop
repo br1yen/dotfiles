@@ -1,4 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Shutdown
-Exec=systemctl poweroff
+Comment=Shut down the computer
+Exec=hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'
+Icon=system-shutdown
+Terminal=false
+Categories=System;
+Keywords=shutdown;poweroff;system;hyprland;

@@ -82,6 +82,8 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 # Workspaces:
+bindsym $mod+g workspace game
+
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
 bindsym $mod+3 workspace number 3
@@ -222,8 +224,11 @@ bar {
 
 
 ### Rules:
+# CS2 gaming workspace
+assign [class="^cs2$"] workspace game
 for_window [class="^cs2$"] floating disable, fullscreen enable
 for_window [class="^cs2$"] allow_tearing yes
+
 for_window [app_id=".*"] inhibit_idle fullscreen
 for_window [class=".*"] inhibit_idle fullscreen
 

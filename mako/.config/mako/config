@@ -1,36 +1,18 @@
-# Typography
-font=JetBrainsMono Nerd Font 10
-format=<span foreground="#cbaa88"><b>%s</b></span>\n%b
+font=Inter 10
+anchor=top-center
+width=300
+padding=8
+margin=4
+outer-margin=10
 
-# Layout & Geometry
-anchor=bottom-center
-layer=overlay
-width=340
-height=110
-padding=12,16
+background-color=#1a1a1a
+text-color=#dadada
+border-color=#4d4d4d
 border-size=1
-border-radius=0
+border-radius=10
+
 default-timeout=4000
 
-# Icons
-icons=1
-icon-path=/usr/share/icons/Colloid-Dark/
-
-# Base Colors (Normal, StatusLine, PmenuSel)
-background-color=#1a1a1aff
-text-color=#dadadaff
-border-color=#4d4d4dff
-progress-color=over #3b3b3bff
-
-# Urgency: Low (ModeMsg, LineNr)
-[urgency=low]
-format=<span foreground="#aeaeae"><b>%s</b></span>\n%b
-text-color=#848484ff
-border-color=#2d2d2dff
-default-timeout=2500
-
-# Urgency: Critical (ErrorMsg)
 [urgency=critical]
-format=<span foreground="#d59192"><b>%s</b></span>\n%b
-border-color=#d59192ff
+border-color=#d59192
 default-timeout=0

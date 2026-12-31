@@ -1,4 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Restart
-Exec=systemctl reboot
+Comment=Restart the computer
+Exec=hyprshutdown -t 'Restarting...' --post-cmd 'reboot'
+Icon=system-reboot
+Terminal=false
+Categories=System;
+Keywords=restart;reboot;system;hyprland;
