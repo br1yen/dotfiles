@@ -137,7 +137,7 @@ hl.config({
     },
 
     animations = {
-        enabled = true,
+        enabled = false,
     },
 })
 
@@ -302,7 +302,7 @@ hl.config({
         kb_layout    = "us",
         kb_variant   = "",
         kb_model     = "",
-        kb_options   = "",
+        kb_options   = "ctrl:nocaps",
         kb_rules     = "",
 
         follow_mouse = 1,
@@ -333,6 +333,10 @@ hl.device({
 ---- KEYBINDINGS ----
 ---------------------
 
+hl.bind("CTRL + N", hl.dsp.send_shortcut({ mods = "", key = "Down" }), { repeating = true })
+hl.bind("CTRL + P", hl.dsp.send_shortcut({ mods = "", key = "Up" }), { repeating = true })
+hl.bind("CTRL + bracketleft", hl.dsp.send_shortcut({ mods = "", key = "Escape" }))
+
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
@@ -349,6 +353,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker"))
 hl.bind(mainMod .. " + R", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("~/.local/bin/port-toggle"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | hyprlauncher --dmenu | cliphistdecode | wl-copy"))
+hl.bind(mainMod .. " + Shift + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
