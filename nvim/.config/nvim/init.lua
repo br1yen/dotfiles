@@ -313,6 +313,8 @@ vim.pack.add({
     "https://github.com/saghen/blink.cmp",
 })
 
+require("blink.cmp").build():wait()
+
 require("blink.cmp").setup({
     keymap = {
         preset = "default",
