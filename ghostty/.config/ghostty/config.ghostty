@@ -20,7 +20,6 @@ cursor-style = block
 cursor-style-blink = false
 cursor-color = #bfad9e
 cursor-text = #1a1a1a
-shell-integration-features = no-cursor
 bell-features = no-system,no-audio,no-attention,no-title,no-border
 
 mouse-scroll-multiplier = precision:0.8,discrete:1

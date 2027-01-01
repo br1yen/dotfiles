@@ -3,21 +3,22 @@ vim.loader.enable()
 
 vim.g.mapleader = " "
 
-vim.opt.mouse = "a"
+vim.o.mouse = "a"
 vim.o.termguicolors = true
+vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "no"
 vim.o.showmode = false
-vim.o.cursorline = false
+vim.o.cursorline = true
 vim.o.winborder = "none"
 vim.o.colorcolumn = "0"
-vim.opt.guicursor = ""
-vim.opt.laststatus = 3
+vim.o.laststatus = 3
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
 vim.o.softtabstop = 4
 vim.o.expandtab = true
-vim.o.wrap = false
+vim.o.wrap = true
+vim.o.spell = true
 vim.o.autoindent = true
 vim.o.smartindent = true
 vim.o.linebreak = true
@@ -48,8 +49,6 @@ vim.o.smoothscroll = true
 vim.o.confirm = true
 vim.o.completeopt = "menuone,noselect,fuzzy"
 vim.o.pumheight = 10
-
-vim.opt.path:append("**")
 
 vim.api.nvim_create_autocmd("UIEnter", {
     callback = function()
@@ -103,17 +102,37 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     end,
 })
 
-vim.pack.add({ "https://github.com/metalelf0/black-metal-theme-neovim" })
-
 vim.opt.background = "dark"
 vim.cmd.colorscheme("mellifluous")
 
+--- Mini Icons
+vim.pack.add({ "https://github.com/nvim-mini/mini.icons" })
+require('mini.icons').setup()
+
+--- Auto-pair
+vim.pack.add({
+    "https://github.com/windwp/nvim-autopairs",
+})
+require("nvim-autopairs").setup({
+    enable_check_bracket_line = false,
+})
+
 --- Autocmds
-vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking text",
-    group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    pattern = "*",
     callback = function()
-        vim.hl.hl_op()
+        vim.hl.hl_op({
+            higroup = "Visual",
+            timeout = 150,
+        })
+    end,
+})
+
+vim.api.nvim_create_autocmd("TermOpen", {
+    pattern = "*",
+    callback = function()
+        vim.opt_local.spell = false
+        vim.opt_local.cursorline = false
     end,
 })
 
@@ -175,23 +194,6 @@ local function pack_clean()
     end
 end
 
-local group = vim.api.nvim_create_augroup("AutoRead", { clear = true })
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI", "TermLeave" }, {
-    desc = "Update buffer when file changes",
-    group = group,
-    callback = function()
-        if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
-            vim.cmd("silent! checktime")
-        end
-    end,
-})
-vim.api.nvim_create_autocmd("FileChangedShellPost", {
-    group = group,
-    callback = function()
-        vim.notify("Buffer reloaded: file changed on disk", vim.log.levels.INFO)
-    end,
-})
-
 --- Debug
 -- vim.pack.add({
 --     "https://github.com/mfussenegger/nvim-dap",
@@ -234,7 +236,7 @@ vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 vim.lsp.config("markdown_oxide", {
     cmd = { "markdown-oxide" },
     filetypes = { "markdown" },
-    root_markers = { ".stfolder", ".moxide.toml" },
+    root_markers = { ".stfolder" },
     capabilities = {
         workspace = {
             didChangeWatchedFiles = { dynamicRegistration = true },
@@ -306,13 +308,50 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 --- Completion
-vim.pack.add({ "https://github.com/nvim-mini/mini.completion" })
-require("mini.completion").setup({})
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "text",
-    callback = function(args)
-        vim.b[args.buf].minicompletion_disable = true
-    end,
+vim.pack.add({
+    "https://github.com/saghen/blink.lib",
+    "https://github.com/saghen/blink.cmp",
+})
+
+require("blink.cmp").setup({
+    keymap = {
+        preset = "default",
+    },
+
+    completion = {
+        documentation = {
+            auto_show = true,
+        },
+    },
+
+    sources = {
+        default = {
+            "lsp",
+            "path",
+            "snippets",
+            "buffer",
+        },
+    },
+
+    cmdline = {
+        enabled = true,
+        completion = {
+            menu = {
+                auto_show = true,
+            },
+        },
+        keymap = {
+            preset = "inherit",
+            ["<C-n>"] = { "select_next", "fallback" },
+            ["<C-p>"] = { "select_prev", "fallback" },
+            ["<C-y>"] = { "accept", "fallback" },
+            ["<C-e>"] = { "cancel", "fallback" },
+        },
+    },
+
+    fuzzy = {
+        implementation = "rust",
+    },
 })
 
 --- Treesitter
@@ -364,20 +403,6 @@ require("fzf-lua").setup({
     },
 })
 
---- Oil
-vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
-require("oil").setup({
-    default_file_explorer = true,
-    delete_to_trash = true,
-    skip_confirm_for_simple_edits = true,
-    view_options = {
-        show_hidden = true,
-        is_always_hidden = function(name)
-            return name == ".."
-        end,
-    },
-})
-
 --- Stay-centered
 vim.pack.add({ "https://github.com/arnamak/stay-centered.nvim" })
 require("stay-centered").setup({
@@ -385,46 +410,6 @@ require("stay-centered").setup({
     allow_scroll_move = true,
     disable_on_mouse = true,
 })
-
-vim.pack.add({ "https://github.com/nvim-orgmode/orgmode" })
-require("orgmode").setup({
-    org_agenda_files = "~/Sync/Notes/org/**/*",
-    org_default_notes_file = "~/Sync/Notes/org/refile.org",
-
-    org_todo_keywords = { "TODO(t)", "|", "DONE(d)" },
-    org_startup_folded = "showeverything",
-    org_startup_indented = true,
-    org_hide_leading_stars = true,
-    org_hide_emphasis_markers = false,
-    org_deadline_warning_days = 7,
-
-    org_blank_before_new_entry = {
-        heading = false,
-        plain_list_item = false,
-    },
-
-    org_capture_templates = {
-        t = {
-            description = "Task",
-            template = "* TODO %?\n",
-            target = "~/Sync/Notes/org/inbox.org",
-            headline = "Tasks",
-        },
-        n = {
-            description = "Note",
-            template = "* %?\n  %U",
-            target = "~/Sync/Notes/org/inbox.org",
-            headline = "Notes",
-        },
-        c = {
-            description = "Calendar",
-            template = "* TODO %?\n  %^t",
-            target = "~/Sync/Notes/org/calendar.org",
-            headline = "Planned",
-        },
-    },
-})
-vim.lsp.enable("org")
 
 --- Images
 vim.pack.add({
@@ -448,44 +433,21 @@ require("img-clip").setup({
         use_absolute_path = false,
         prompt_for_file_name = false,
     },
-    filetypes = {
-        org = {
-            template = "[[file:$FILE_PATH]]",
-        },
-    },
 })
 
 vim.pack.add({
     'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 })
 require('render-markdown').setup({
-    bullet = {
-        enabled = true,
-        icons = { '•', '◦', '•', '◦' },
-    },
-    checkbox = {
-        enabled = false,
-    },
-    heading = {
-        enabled = false,
-        sign = false,
-        icons = {
-            '',
-            '',
-            '',
-            '',
-            '',
-            ''
-        },
-        position = 'overlay',
-        signs = { '' },
-        backgrounds = {},
-    },
+    bullet = { enabled = false },
+    checkbox = { enabled = false },
+    heading = { enabled = false },
     link = {
         hyperlink = "",
         wiki = { icon = "" },
-        image = { icon = "" },
+        image = "",
     },
+    latex = { enabled = false },
     code = {
         width = "block",
         left_pad = 2,
@@ -500,7 +462,7 @@ require('render-markdown').setup({
 for i = 1, 9 do
     vim.keymap.set("n", "<leader>" .. i, i .. "gt", { desc = "Go to tab " .. i })
 end
-vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open file explorer" })
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 vim.keymap.set("n", "<C-[>", "<cmd>nohlsearch<CR>", { desc = "Remove highlights" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Remove highlights" })
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
@@ -524,12 +486,9 @@ vim.keymap.set("n", "<leader>h", "<cmd>FzfLua helptags<cr>", { desc = "Help tags
 vim.keymap.set("n", "<leader>r", "<cmd>FzfLua oldfiles<cr>", { desc = "Recent files" })
 vim.keymap.set("n", "<leader>s", "<cmd>FzfLua lsp_document_symbols<cr>", { desc = "Document symbols" })
 vim.keymap.set("n", "<leader>nf", function()
-    require("fzf-lua").files({ cwd = "~/Sync/Notes" })
+    require("fzf-lua").files({ cwd = "~/Syncthing/notes" })
 end, { desc = "Find notes" })
 vim.keymap.set("n", "<leader>ng", function()
-    require("fzf-lua").live_grep({ cwd = "~/Sync/Notes" })
+    require("fzf-lua").live_grep({ cwd = "~/Syncthing/notes" })
 end, { desc = "Search notes" })
-vim.keymap.set("n", "<leader>p", "<cmd>PasteImage<cr>", { desc = "Paste image from clipboard" })
-vim.keymap.set("n", "<leader>x", function()
-    vim.system({ "love", "." })
-end, { desc = "Run LÖVE project" })
+vim.keymap.set("n", "<leader>p", "<cmd>PasteImage<cr>", { desc = "Paste image" })

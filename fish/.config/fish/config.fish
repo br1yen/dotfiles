@@ -13,13 +13,6 @@ if status is-interactive
 
     set -g fish_key_bindings fish_vi_key_bindings
 
-    set -g fish_cursor_default block
-    set -g fish_cursor_insert block
-    set -g fish_cursor_replace_one block
-    set -g fish_cursor_replace block
-    set -g fish_cursor_visual block
-    set -g fish_cursor_external block
-
     # Fuzzy reverse search (Ctrl-R, Ctrl-T, Alt-C)
     fzf --fish | source
 
@@ -52,16 +45,16 @@ function fish_mode_prompt
     switch $fish_bind_mode
         case default
             set_color red
-            echo -n '(N)'
+            echo -n ''
         case insert
             set_color green
-            echo -n '(I)'
+            echo -n ''
         case replace_one replace
             set_color cyan
-            echo -n '(I)' 
+            echo -n '' 
         case visual
             set_color magenta
-            echo -n '(V)'
+            echo -n ''
     end
     set_color normal
 end
